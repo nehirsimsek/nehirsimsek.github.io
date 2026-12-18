@@ -1523,7 +1523,6 @@ body.about-page .about-section:last-child {
         bottom: auto !important;
         left: auto !important;
         right: auto !important;
-        transform: none !important;
         animation: none !important;
         width: 100% !important;
         max-width: none !important;
@@ -1542,5 +1541,48 @@ body.about-page .about-section:last-child {
     .floating-objects .float-item:nth-child(6) {
         grid-column: 1 / -1 !important;
         height: 120px !important;
+    }
+
+    /* ── Scroll-triggered slide-in ──────────────────────────────
+       Photos start invisible and shifted off to their side.
+       JS adds .in-view to .floating-objects when it enters the
+       viewport, which triggers the transition on each tile with
+       a staggered delay so they arrive one after another.      */
+
+    /* Left column: ankara (1) and girls (4) */
+    .floating-objects .float-item:nth-child(1) {
+        opacity: 0;
+        transform: translateX(-44px) !important;
+        transition: opacity 0.5s ease 0ms, transform 0.5s ease 0ms;
+    }
+    .floating-objects .float-item:nth-child(4) {
+        opacity: 0;
+        transform: translateX(-44px) !important;
+        transition: opacity 0.5s ease 0.16s, transform 0.5s ease 0.16s;
+    }
+
+    /* Right column: olive (2) and walking (5) */
+    .floating-objects .float-item:nth-child(2) {
+        opacity: 0;
+        transform: translateX(44px) !important;
+        transition: opacity 0.5s ease 0.08s, transform 0.5s ease 0.08s;
+    }
+    .floating-objects .float-item:nth-child(5) {
+        opacity: 0;
+        transform: translateX(44px) !important;
+        transition: opacity 0.5s ease 0.24s, transform 0.5s ease 0.24s;
+    }
+
+    /* Full-width row: one-girl (6) slides up from below */
+    .floating-objects .float-item:nth-child(6) {
+        opacity: 0;
+        transform: translateY(32px) !important;
+        transition: opacity 0.5s ease 0.32s, transform 0.5s ease 0.32s;
+    }
+
+    /* Reveal: when .in-view is added, all tiles animate to their natural position */
+    .floating-objects.in-view .float-item {
+        opacity: 1 !important;
+        transform: none !important;
     }
 }
