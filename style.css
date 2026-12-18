@@ -3,6 +3,13 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Global image reset — prevents images from ever overflowing their container */
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
 body {
     background-color: #FDF0ED;
     color: #111111;
@@ -1446,4 +1453,94 @@ body.about-page .about-section:last-child {
 }
 .case-study .detail:last-child {
     padding-right: 0;
+}
+
+/* ── Details section: clean vertical stack on mobile ──
+   The desktop layout uses border-left dividers between columns.
+   When the grid collapses to 1 column, those left borders become
+   orphaned vertical bars on the left of each row — this removes them. */
+@media (max-width: 768px) {
+    .case-study .details {
+        gap: 0 !important;
+    }
+    .case-study .detail {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-top: 20px !important;
+        padding-bottom: 20px !important;
+        border-left: none !important;
+    }
+    .case-study .detail + .detail {
+        border-left: none !important;
+        padding-left: 0 !important;
+        border-top: 1px solid rgba(127, 127, 127, 0.18);
+    }
+    .case-study .detail:first-child {
+        padding-top: 0 !important;
+    }
+    .case-study .detail:last-child {
+        padding-bottom: 0 !important;
+    }
+}
+
+/* ===========================================
+   HOMEPAGE HERO — MOBILE PHOTO GALLERY
+   The floating images are absolutely positioned
+   on desktop. On mobile they overlap the text.
+   Convert them to a clean 2-column grid that
+   appears below the hero text instead.
+   =========================================== */
+@media (max-width: 768px) {
+    /* Remove fixed viewport height so content drives the page height */
+    .hero {
+        min-height: unset !important;
+        padding: 60px 20px 40px !important;
+    }
+
+    /* Hero text: take it out of the absolute layer, leave it in normal flow */
+    .hero-text {
+        position: relative !important;
+        z-index: 1 !important;
+        margin-bottom: 36px;
+        padding: 0;
+    }
+
+    /* Floating-objects wrapper: drop absolute context, become a grid */
+    .floating-objects {
+        position: static !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Every photo: static grid tile, consistent crop height */
+    .floating-objects .float-item,
+    .hero .float-item {
+        position: static !important;
+        top: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        animation: none !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: 150px !important;
+        object-fit: cover !important;
+        border-radius: 12px !important;
+    }
+
+    /* Hide the small decorative flower — too tiny for a grid tile */
+    .floating-objects .float-item:nth-child(3) {
+        display: none !important;
+    }
+
+    /* Last image (one-girl) spans both columns for visual balance:
+       5 images total (after hiding flower) → 2 + 2 + 1 becomes 2 + 2 + full-width */
+    .floating-objects .float-item:nth-child(6) {
+        grid-column: 1 / -1 !important;
+        height: 120px !important;
+    }
 }
