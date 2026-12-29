@@ -1243,15 +1243,17 @@ body.about-page .about-section:last-child {
     /* Hero — reduce side padding on mobile, images stay in position */
     .hero {
         padding: 60px 20px 80px;
+        min-height: 100vh;
     }
 
-    /* Larger images on mobile — override the 1100px vw caps */
-    .floating-objects .float-item:nth-child(1) { max-width: 28vw !important; }
-    .floating-objects .float-item:nth-child(2) { max-width: 30vw !important; }
-    .floating-objects .float-item:nth-child(3) { max-width: 7vw  !important; }
-    .floating-objects .float-item:nth-child(4) { max-width: 32vw !important; }
-    .floating-objects .float-item:nth-child(5) { max-width: 24vw !important; }
-    .floating-objects .float-item:nth-child(6) { max-width: 28vw !important; }
+    /* Photos keep their desktop positions and simply scale with the
+       screen width (vw), so the layout looks the same on every device */
+    .floating-objects .float-item:nth-child(1) { max-width: 22vw !important; }
+    .floating-objects .float-item:nth-child(2) { max-width: 24vw !important; }
+    .floating-objects .float-item:nth-child(3) { max-width: 8vw  !important; }
+    .floating-objects .float-item:nth-child(4) { max-width: 28vw !important; }
+    .floating-objects .float-item:nth-child(5) { max-width: 20vw !important; }
+    .floating-objects .float-item:nth-child(6) { max-width: 26vw !important; }
 
     .hero-text {
         max-width: 100%;
@@ -1484,113 +1486,6 @@ body.about-page .about-section:last-child {
 }
 
 /* ===========================================
-   HOMEPAGE HERO — MOBILE PHOTO GALLERY
-   The floating images are absolutely positioned
-   on desktop. On mobile they overlap the text.
-   Convert them to a clean 2-column grid that
-   appears below the hero text instead.
-   =========================================== */
-@media (max-width: 900px) {
-    /* Remove fixed viewport height so content drives the page height */
-    .hero {
-        min-height: unset !important;
-        padding: 60px 20px 40px !important;
-    }
-
-    /* Hero text: take it out of the absolute layer, leave it in normal flow */
-    .hero-text {
-        position: relative !important;
-        z-index: 1 !important;
-        margin-bottom: 36px;
-        padding: 0;
-    }
-
-    /* Floating-objects wrapper: drop absolute context, become a grid */
-    .floating-objects {
-        position: static !important;
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 10px !important;
-        width: 100% !important;
-        height: auto !important;
-    }
-
-    /* Every photo: static grid tile, consistent crop height */
-    /* :nth-child(n) raises specificity so these beat the per-image
-       max-width caps used by the desktop/tablet breakpoints above */
-    .floating-objects .float-item:nth-child(n) {
-        position: static !important;
-        top: auto !important;
-        bottom: auto !important;
-        left: auto !important;
-        right: auto !important;
-        animation: none !important;
-        width: 100% !important;
-        max-width: none !important;
-        height: clamp(150px, 30vw, 280px) !important;
-        object-fit: cover !important;
-        border-radius: 12px !important;
-    }
-
-    /* Hide the small decorative flower — too tiny for a grid tile */
-    .floating-objects .float-item:nth-child(3) {
-        display: none !important;
-    }
-
-    /* Last image (one-girl) spans both columns for visual balance:
-       5 images total (after hiding flower) → 2 + 2 + 1 becomes 2 + 2 + full-width */
-    .floating-objects .float-item:nth-child(6) {
-        grid-column: 1 / -1 !important;
-        height: clamp(150px, 26vw, 240px) !important;
-        object-fit: contain !important;
-        border-radius: 0 !important;
-    }
-
-    /* ── Scroll-triggered slide-in ──────────────────────────────
-       Photos start invisible and shifted off to their side.
-       JS adds .in-view to .floating-objects when it enters the
-       viewport, which triggers the transition on each tile with
-       a staggered delay so they arrive one after another.      */
-
-    /* Left column: ankara (1) and girls (4) */
-    .floating-objects .float-item:nth-child(1) {
-        opacity: 0;
-        transform: translateX(-44px) !important;
-        transition: opacity 0.5s ease 0ms, transform 0.5s ease 0ms;
-    }
-    .floating-objects .float-item:nth-child(4) {
-        opacity: 0;
-        transform: translateX(-44px) !important;
-        transition: opacity 0.5s ease 0.16s, transform 0.5s ease 0.16s;
-    }
-
-    /* Right column: olive (2) and walking (5) */
-    .floating-objects .float-item:nth-child(2) {
-        opacity: 0;
-        transform: translateX(44px) !important;
-        transition: opacity 0.5s ease 0.08s, transform 0.5s ease 0.08s;
-    }
-    .floating-objects .float-item:nth-child(5) {
-        opacity: 0;
-        transform: translateX(44px) !important;
-        transition: opacity 0.5s ease 0.24s, transform 0.5s ease 0.24s;
-    }
-
-    /* Full-width row: one-girl (6) slides up from below */
-    .floating-objects .float-item:nth-child(6) {
-        opacity: 0;
-        transform: translateY(32px) !important;
-        transition: opacity 0.5s ease 0.32s, transform 0.5s ease 0.32s;
-    }
-
-    /* Reveal: when .in-view is added, all tiles animate to their natural position */
-    .floating-objects.in-view .float-item {
-        opacity: 1 !important;
-        transform: none !important;
-    }
-}
-
-/* ===========================================
    TABLET LANDSCAPE (901–1100px): keep the headline clear of the
    floating photos so text never runs under an image
    =========================================== */
@@ -1601,8 +1496,11 @@ body.about-page .about-section:last-child {
     .hero-text {
         max-width: 50vw;
     }
-    /* Flower sat on top of the nav bar at this width */
+}
+
+/* Flower sat on top of the nav bar on tablets and phones */
+@media (max-width: 1100px) {
     .floating-objects .float-item:nth-child(3) {
-        top: 4% !important;
+        top: 3% !important;
     }
 }
