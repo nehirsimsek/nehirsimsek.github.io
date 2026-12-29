@@ -1490,7 +1490,7 @@ body.about-page .about-section:last-child {
    Convert them to a clean 2-column grid that
    appears below the hero text instead.
    =========================================== */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     /* Remove fixed viewport height so content drives the page height */
     .hero {
         min-height: unset !important;
@@ -1516,8 +1516,9 @@ body.about-page .about-section:last-child {
     }
 
     /* Every photo: static grid tile, consistent crop height */
-    .floating-objects .float-item,
-    .hero .float-item {
+    /* :nth-child(n) raises specificity so these beat the per-image
+       max-width caps used by the desktop/tablet breakpoints above */
+    .floating-objects .float-item:nth-child(n) {
         position: static !important;
         top: auto !important;
         bottom: auto !important;
@@ -1526,7 +1527,7 @@ body.about-page .about-section:last-child {
         animation: none !important;
         width: 100% !important;
         max-width: none !important;
-        height: 150px !important;
+        height: clamp(150px, 30vw, 280px) !important;
         object-fit: cover !important;
         border-radius: 12px !important;
     }
@@ -1540,7 +1541,9 @@ body.about-page .about-section:last-child {
        5 images total (after hiding flower) → 2 + 2 + 1 becomes 2 + 2 + full-width */
     .floating-objects .float-item:nth-child(6) {
         grid-column: 1 / -1 !important;
-        height: 120px !important;
+        height: clamp(150px, 26vw, 240px) !important;
+        object-fit: contain !important;
+        border-radius: 0 !important;
     }
 
     /* ── Scroll-triggered slide-in ──────────────────────────────
@@ -1584,5 +1587,22 @@ body.about-page .about-section:last-child {
     .floating-objects.in-view .float-item {
         opacity: 1 !important;
         transform: none !important;
+    }
+}
+
+/* ===========================================
+   TABLET LANDSCAPE (901–1100px): keep the headline clear of the
+   floating photos so text never runs under an image
+   =========================================== */
+@media (min-width: 901px) and (max-width: 1100px) {
+    .hero h1 {
+        font-size: clamp(2rem, 4.2vw, 3.6rem);
+    }
+    .hero-text {
+        max-width: 50vw;
+    }
+    /* Flower sat on top of the nav bar at this width */
+    .floating-objects .float-item:nth-child(3) {
+        top: 4% !important;
     }
 }

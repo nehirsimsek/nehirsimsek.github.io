@@ -346,9 +346,9 @@
 </script>
 
 <script>
-// Mobile-only: scroll-triggered slide-in for the photo grid
+// Mobile/tablet: scroll-triggered slide-in for the photo grid
 (function () {
-    if (!window.matchMedia('(max-width: 768px)').matches) return;
+    if (!window.matchMedia('(max-width: 900px)').matches) return;
     var grid = document.querySelector('.floating-objects');
     if (!grid || !('IntersectionObserver' in window)) return;
     var observer = new IntersectionObserver(function (entries) {
