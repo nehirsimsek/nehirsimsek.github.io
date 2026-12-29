@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pick Up the Pace | Nehir</title>
+
+    <link rel="icon" type="image/png" href="grid-copy.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body[data-theme="pace"] {
+            background-color: #0B0B0C;
+            color: #FFFFFF;
+        }
+
+        body[data-theme="pace"] h1,
+        body[data-theme="pace"] h2,
+        body[data-theme="pace"] h3 {
+            color: #FFFFFF !important;
+        }
+
+        body[data-theme="pace"] p,
+        body[data-theme="pace"] a,
+        body[data-theme="pace"] span,
+        body[data-theme="pace"] div,
+        body[data-theme="pace"] em,
+        body[data-theme="pace"] strong,
+        body[data-theme="pace"] li {
+            color: #FFFFFF;
+        }
+
+        body[data-theme="pace"] .section-title {
+            color: #FFFFFF !important;
+            border-bottom: 3px solid #FFFFFF !important;
+        }
+
+        body[data-theme="pace"] .case-study .details {
+            border-top: 2px solid rgba(255, 255, 255, 0.4);
+            border-bottom: none;
+            row-gap: 56px !important;
+        }
+
+        body[data-theme="pace"] .case-study .detail + .detail {
+            border-left: none;
+            padding-left: 0;
+        }
+
+        body[data-theme="pace"] .case-study .detail {
+            border-top: none;
+        }
+
+        body[data-theme="pace"] .case-study .detail-label {
+            color: rgba(255, 255, 255, 0.55) !important;
+        }
+
+        body[data-theme="pace"] .workflow-row {
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        body[data-theme="pace"] .workflow-row:last-child {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        body[data-theme="pace"] .navbar {
+            border-bottom: none !important;
+        }
+
+        body[data-theme="pace"] .navbar a {
+            color: #FFFFFF !important;
+        }
+
+        body[data-theme="pace"] .scroll-top-btn {
+            color: #FFFFFF !important;
+            border-top: 2px solid #FFFFFF !important;
+        }
+
+        body[data-theme="pace"] .project-nav {
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        body[data-theme="pace"] .project-nav-item {
+            color: #FFFFFF !important;
+        }
+
+        body[data-theme="pace"] .project-nav-label,
+        body[data-theme="pace"] .project-nav-name {
+            color: #FFFFFF !important;
+        }
+
+        body[data-theme="pace"] .site-footer {
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        body[data-theme="pace"] .footer-logo,
+        body[data-theme="pace"] .footer-email,
+        body[data-theme="pace"] .footer-status,
+        body[data-theme="pace"] .social-icon {
+            color: #FFFFFF !important;
+        }
+
+        body[data-theme="pace"] .screen-label {
+            color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        .case-study .hero h1 {
+            text-align: left !important;
+        }
+
+        .case-study .section {
+            margin-bottom: 120px !important;
+            padding-top: 100px !important;
+        }
+
+        .screen-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 2.5rem;
+        }
+
+        .screen-grid-item {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .screen-grid-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            display: block;
+        }
+
+        .screen-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.5;
+        }
+
+        .screen-caption {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .screen-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 2.5rem;
+        }
+
+        .screen-grid-4 .screen-grid-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            display: block;
+        }
+
+        .screen-section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.4;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 700px) {
+            .screen-grid { grid-template-columns: 1fr; }
+            .screen-grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* HOW IT WORKS , illustrated timeline */
+    
+        body[data-theme="pace"] .eyebrow { color: #E8390E !important; }
+        body[data-theme="pace"] .hero-question em,
+        body[data-theme="pace"] .quote em { color: #E8390E; font-style: italic; }
+        .shot { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
+        .screen-grid .shot, .screen-grid-4 .shot, .screen-grid-2 .shot { aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
+        .screen-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 2.5rem; }
+        .phone-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 2.5rem; }
+        .phone-frame { position: relative; width: 100%; max-width: 270px; margin: 0 auto; padding: 10px; background: #000; border-radius: 46px; border: 2px solid #3a3a3c; box-shadow: 0 24px 48px rgba(0,0,0,0.55); }
+        .phone-frame img { display: block; width: 100%; height: auto; border-radius: 34px; border: 0; }
+        .phone-frame::before { content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 27%; height: 16px; background: #000; border-radius: 10px; z-index: 2; }
+        .phone-frame::after { content: ""; position: absolute; bottom: 19px; left: 50%; transform: translateX(-50%); width: 34%; height: 4px; background: rgba(255,255,255,0.35); border-radius: 2px; z-index: 2; }
+        .phone-grid .screen-grid-item { align-items: stretch; }
+        .phone-grid .screen-label, .phone-grid .screen-caption { max-width: 270px; margin-left: auto; margin-right: auto; width: 100%; }
+        .note { font-size: 0.85rem; line-height: 1.6; opacity: 0.55; max-width: 760px; margin-top: 1.5rem; }
+        @media (max-width: 700px) { .screen-grid-2 { grid-template-columns: 1fr; } .phone-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+
+<body data-theme="pace">
+
+    <header class="navbar">
+        <div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">Nehir Şimşek</a></div>
+        <nav>
+            <a href="index.html#work">WORK</a>
+            <a href="about.html">ABOUT</a>
+            <a href="#contact">CONTACT</a>
+            <a href="https://www.behance.net/nehirsimsekk" target="_blank" rel="noopener noreferrer">BEHANCE</a>
+        </nav>
+    </header>
+
+    <main class="case-study sap-case-study">
+
+        <section class="hero" style="min-height: unset; padding: 60px 0 20px; background: none;">
+            <div class="eyebrow">Pick Up the Pace · Speculative Design · MOME · 2026</div>
+            <h1>A city that fines you for being kind.</h1>
+            <p class="hero-intro">
+                <em>Pick Up the Pace</em> is a fictional government initiative from the City of Budapest. Every pedestrian must register, accept continuous monitoring, and keep a recommended walking pace of 5.0 km/h. It began as a personal frustration with slow walkers, and turned into a question about myself.
+            </p>
+            <p class="hero-question">
+                The project isn't really about <strong>walking speed.</strong>
+                It asks:
+                <br><br>
+                <em>When did I become so unempathetic toward the people in front of me?</em>
+            </p>
+            <div class="hero-image-wrapper" style="margin-top: 2.5rem;">
+                <img class="shot" src="pick%20up%20the%20pace/d1-welcome.jpg" alt="Pick Up the Pace welcome screen">
+            </div>
+        </section>
+
+        <section class="details">
+            <div class="detail"><div class="detail-label">My Role</div><div class="detail-value">Designer & Developer</div></div>
+            <div class="detail"><div class="detail-label">Timeline</div><div class="detail-value">Speculative Design course · 2026</div></div>
+            <div class="detail"><div class="detail-label">Skills</div><div class="detail-value">Speculative Design · Narrative Design · Interaction Design · AI-assisted prototyping</div></div>
+            <div class="detail"><div class="detail-label">Tools</div><div class="detail-value">Claude · HTML, CSS & JavaScript · Python</div></div>
+            <div class="detail"><div class="detail-label">Context</div><div class="detail-value">Speculative Design Course Project</div></div>
+        </section>
+
+        <section class="section">
+            <div class="section-title">THE FRUSTRATION</div>
+            <h2>I was annoyed by slow walkers. Then I asked why.</h2>
+            <p class="section-intro">
+                For my Speculative Design class I wanted to start from something that frustrates me personally: people who walk slowly in front of me. I wanted to understand why it bothers me so much, and when I became so unempathetic toward others.
+            </p>
+            <p class="section-intro">
+                Speculative design lets you exaggerate a feeling until it becomes a system. So I asked: if my impatience became city policy, what would that city look like, and who would it punish?
+            </p>
+        </section>
+
+        <section class="section">
+            <div class="section-title">THE CONCEPT</div>
+            <h2>A friendly public service with an unfriendly rulebook.</h2>
+            <p class="section-intro">
+                Pick Up the Pace is presented as a cheerful civic programme. The interface is modelled on consumer fitness apps: warm off-white, one orange accent, big friendly slogans. The wrongness doesn't come from the look. It comes from what the system says and does.
+            </p>
+            <div class="content-grid">
+                <article class="content-item">
+                    <div class="content-item-number">01</div>
+                    <h3>It looks trustworthy</h3>
+                    <p>"Every step contributes to a better urban environment. Together, we keep our city moving." The tone is positive, clean and familiar, like an app you would happily download.</p>
+                </article>
+                <article class="content-item">
+                    <div class="content-item-number">02</div>
+                    <h3>It reads like bureaucracy</h3>
+                    <p>Registration is mandatory. Unnecessary stops are "pedestrian disruptions". Appeals cost a non-refundable €40. "All assessments are final."</p>
+                </article>
+                <article class="content-item">
+                    <div class="content-item-number">03</div>
+                    <h3>It punishes being human</h3>
+                    <p>Waiting for someone, helping someone, or simply being unable to keep up counts as a compliance failure, and it is fined automatically.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-title">HOW IT WORKS</div>
+            <h2>Connect, register, agree, then start walking.</h2>
+            <p class="section-intro">
+                The experience starts with the first requirement: connect your phone. Your pace is monitored in real time on a second device, so the system is already with you before you have entered the city.
+            </p>
+            <div style="margin-top: 2.5rem;">
+                <div class="screen-grid-item"><img class="shot" loading="lazy" decoding="async" src="pick%20up%20the%20pace/01-sync-phone.jpg" alt="01 · Connect your phone"><div class="screen-label">01 · Connect your phone</div><div class="screen-caption">The first gate asks for your laptop's IP address so the phone can follow every step. It can be skipped, but the system makes it clear that it would rather you didn't.</div></div>
+            </div>
+            <p class="section-intro" style="margin-top: 3rem;">
+                Then the visitor becomes a registered pedestrian citizen. The consent step is the first uncomfortable moment: it is long, the boxes only unlock once you scroll to the bottom, and it is very easy to accept without reading.
+            </p>
+            <div class="screen-grid">
+                <div class="screen-grid-item"><img class="shot" loading="lazy" decoding="async" src="pick%20up%20the%20pace/02-registration.jpg" alt="02 · Registration"><div class="screen-label">02 · Registration</div><div class="screen-caption">Name, age and neighbourhood, stored against a citizen compliance record.</div></div>
+                <div class="screen-grid-item"><img class="shot" loading="lazy" decoding="async" src="pick%20up%20the%20pace/d3-regulations.jpg" alt="03 · Regulations"><div class="screen-label">03 · Regulations</div><div class="screen-caption">Seven rules, from pace and stops to seven years of data retention.</div></div>
+                <div class="screen-grid-item"><img class="shot" loading="lazy" decoding="async" src="pick%20up%20the%20pace/d4-approved.jpg" alt="04 · Approved"><div class="screen-label">04 · Approved</div><div class="screen-caption">A recommended pace of 5.0 km/h is assigned and the session begins.</div></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-title">THE JOURNEY</div>
+            <h2>Three moments where being human costs you.</h2>
+            <p class="section-intro">
+                The visitor then takes a short walk through the city. Each chapter plays first-person walking footage of a real street behind the interface. On top sits the system layer: a live Pace Monitor comparing your speed to the 5.0 km/h target, system notifications, and a choice.
+            </p>
+            <div class="screen-grid">
+                <div class="screen-grid-item"><img class="shot" loading="lazy" decoding="async" src="pick%20up%20the%20pace/d5-crossing.jpg" alt="Chapter 3 · The crossing"><div class="screen-label">Chapter 3 · The crossing</div><div class="screen-caption">An elderly woman crosses slowly ahead of you. Waiting for her records a pace deviation of +45 seconds. Passing her keeps your efficiency intact.</div></div>
+                <div class="screen-grid-item"><img class="shot" loading="lazy" decoding="async" src="pick%20up%20the%20pace/d6-queue.jpg" alt="Chapter 4 · The queue"><div class="screen-label">Chapter 4 · The queue</div><div class="screen-caption">The person ahead struggles with their payment. The queue is still, the monitor reads 0.0 km/h, and every option has a cost.</div></div>
+                <div class="screen-grid-item"><img class="shot" loading="lazy" decoding="async" src="pick%20up%20the%20pace/d7-your-turn.jpg" alt="Chapter 5 · Your turn"><div class="screen-label">Chapter 5 · Your turn</div><div class="screen-caption">Your ankle gives way and now you are the slow one. A stranger offers help, while the system reports you as a slow walker.</div></div>
+            </div>
+            <p class="note">Your choices change the outcome, but the system never rewards kindness. Waiting for others lowers your pace compliance, and a route spent helping people ends in a compliance failure.</p>
+        </section>
+
+        <section class="section">
+            <div class="section-title">THE PHONE COMPANION</div>
+            <h2>Your phone watches too.</h2>
+            <p class="section-intro">
+                A companion app syncs with the desktop session in real time. Because it is glanceable and full-screen, it works like a traffic light for your body: green when you are compliant, orange when your pace declines, red when a fine is pending. It is meant to feel helpful at first, then increasingly hard to ignore.
+            </p>
+            <div class="phone-grid">
+                <div class="screen-grid-item"><div class="phone-frame"><img loading="lazy" decoding="async" src="pick%20up%20the%20pace/p1-boot.jpg" alt="Phone app: Sync device"></div><div class="screen-label">Sync device</div><div class="screen-caption">The visitor consents to real-time gait surveillance.</div></div>
+                <div class="screen-grid-item"><div class="phone-frame"><img loading="lazy" decoding="async" src="pick%20up%20the%20pace/p2-waiting.jpg" alt="Phone app: Waiting"></div><div class="screen-label">Waiting</div><div class="screen-caption">The phone waits for the route to start on the desktop.</div></div>
+                <div class="screen-grid-item"><div class="phone-frame"><img loading="lazy" decoding="async" src="pick%20up%20the%20pace/p3-compliant.jpg" alt="Phone app: Compliant"></div><div class="screen-label">Compliant</div><div class="screen-caption">5.0 km/h, pace within tolerance.</div></div>
+                <div class="screen-grid-item"><div class="phone-frame"><img loading="lazy" decoding="async" src="pick%20up%20the%20pace/p4-declining.jpg" alt="Phone app: Faster"></div><div class="screen-label">Faster</div><div class="screen-caption">3.4 km/h, pace declining.</div></div>
+                <div class="screen-grid-item"><div class="phone-frame"><img loading="lazy" decoding="async" src="pick%20up%20the%20pace/p5-fine.jpg" alt="Phone app: Non-compliant"></div><div class="screen-label">Non-compliant</div><div class="screen-caption">1.8 km/h, fine pending.</div></div>
+                <div class="screen-grid-item"><div class="phone-frame"><img loading="lazy" decoding="async" src="pick%20up%20the%20pace/p6-report.jpg" alt="Phone app: Daily report"></div><div class="screen-label">Daily report</div><div class="screen-caption">A compliance score, a fine and the time you lost.</div></div>
+                <div class="screen-grid-item"><div class="phone-frame"><img loading="lazy" decoding="async" src="pick%20up%20the%20pace/p7-final.jpg" alt="Phone app: The question"></div><div class="screen-label">The question</div><div class="screen-caption">The last thing the phone says.</div></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-title">THE REPORT</div>
+            <h2>Your kindness is recorded as a compliance failure.</h2>
+            <p class="section-intro">
+                At the end of the walk, the system produces an automated daily report. If you stopped to help, it tells you your performance was below the expected standard and that improvement is required. Then the experience drops the system voice and asks a plain question.
+            </p>
+            <div class="screen-grid-2">
+                <div class="screen-grid-item"><img class="shot" loading="lazy" decoding="async" src="pick%20up%20the%20pace/d8-report.jpg" alt="Daily performance report"><div class="screen-label">Daily performance report</div><div class="screen-caption">Pace compliance, total fines, waiting time and helping actions, all logged and scored.</div></div>
+                <div class="screen-grid-item"><img class="shot" loading="lazy" decoding="async" src="pick%20up%20the%20pace/d9-final.jpg" alt="The ending"><div class="screen-label">The ending</div><div class="screen-caption">Not everyone moves at the same pace. And one day, you might need someone to wait for you.</div></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-title">HOW I BUILT IT</div>
+            <h2>Vibe coded, on purpose.</h2>
+            <p class="section-intro">
+                The whole piece is vibe coded. I described the concept, tone, copy and behaviour of the system, and iterated with Claude on the code until it felt right. A small Python server keeps the desktop and the phone in sync, so your pace on the laptop appears on the phone within a second.
+            </p>
+            <p class="section-intro">
+                Building a surveillance system by prompting an AI felt fitting. It made it very easy to build something fast, and that made me think about how easily systems like this get built and accepted.
+            </p>
+        </section>
+
+        <section class="section">
+            <div class="section-title">THE TAKEAWAY</div>
+            <div class="quote">Not everyone moves at the same pace. And one day, you might need <em>someone to wait for you.</em></div>
+            <div class="takeaway">
+                <p>I started with a complaint about other people and ended up looking at my own impatience. Designing the system forced me to write the rules that I was quietly applying to strangers on the pavement.</p>
+                <p>Pick Up the Pace is a small experiment in how a feeling becomes a policy, and how easy it is to make cruelty look efficient.</p>
+            </div>
+            <p class="note">
+                Photographs on the welcome and report screens are by Ryoji Iwata, Desmond Leung and Timon Studler on Unsplash. All screens are captured from the working prototype.
+            </p>
+        </section>
+
+    </main>
+
+    <button class="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">SCROLL UP ↑</button>
+
+    <nav class="project-nav">
+        <a href="zeytin-project.html" class="project-nav-item nav-prev">
+            <span class="project-nav-label">← Previous</span>
+            <span class="project-nav-name">Zeytin Collective Brand Design</span>
+        </a>
+        <a href="sap-project.html" class="project-nav-item nav-next">
+            <span class="project-nav-label">Next →</span>
+            <span class="project-nav-name">SAP Engagement Cloud Research</span>
+        </a>
+    </nav>
+
+    <footer class="site-footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-left">
+                <h2 class="footer-logo">NEHIR ŞIMŞEK</h2>
+                <a href="mailto:nehirsimsek1704@gmail.com" class="footer-email">nehirsimsek1704@gmail.com</a>
+                <p class="footer-status">Available for interaction design and UX research opportunities.</p>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/nehir-%C5%9Fim%C5%9Fek-598686228/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.behance.net/nehirsimsekk" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Behance">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M22 7h-7V5h7v2zm-1.87 8.25c0-2.3-1.66-3.75-3.83-3.75-2.29 0-4.3 1.6-4.3 4.25 0 2.5 1.83 4.25 4.35 4.25 1.87 0 3.32-.97 3.86-2.5h-2.1c-.34.62-.97.95-1.74.95-1.11 0-1.99-.74-2.13-1.85h5.88c.03-.25.07-.61.07-.85zm-5.95-1c.14-.94.94-1.62 1.96-1.62.98 0 1.76.65 1.88 1.62h-3.84zM6.9 14.3h2.15c.84 0 1.45.45 1.45 1.25 0 .9-.7 1.45-1.62 1.45H6.9v-2.7zm0-4.55h2.05c.74 0 1.3.4 1.3 1.15 0 .8-.56 1.2-1.35 1.2H6.9v-2.35zM4.5 7.5v11h4.85c2.3 0 3.85-1.05 3.85-2.8 0-1.25-.7-2.15-1.7-2.55 1.1-.35 1.7-1.35 1.7-2.5 0-1.65-1.3-2.65-3.35-2.65H4.5z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-right">
+                <img src="eye-searching.svg" alt="Rotating Eye Animation" style="width: 300px; height: 300px;">
+            </div>
+        </div>
+    </footer>
+
+    <script src="transitions.js"></script>
+
+</body>
+</html>

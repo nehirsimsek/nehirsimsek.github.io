@@ -1020,12 +1020,9 @@ body.about-page .about-section:last-child {
     gap: 10px;
 }
 
-.works-scroll-card:nth-child(5n+1),
-.works-scroll-card:nth-child(5n+3),
-.works-scroll-card:nth-child(5n+5) { transform: rotate(-1deg); }
+.works-scroll-card:nth-child(odd) { transform: rotate(-1deg); }
 
-.works-scroll-card:nth-child(5n+2),
-.works-scroll-card:nth-child(5n+4) { transform: rotate(1deg); }
+.works-scroll-card:nth-child(even) { transform: rotate(1deg); }
 
 .works-scroll-thumb {
     width: 100%;
